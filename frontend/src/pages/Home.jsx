@@ -38,28 +38,28 @@ const Home = () => {
 
   const categoryIcons = {
     PUBG:<img 
-  src="https://play-lh.googleusercontent.com/7zN9v4rsQj3mMnw86CTRqpDtmcplgyh-PznTtkbSxwnno_BhaKAOZXBr9yjb2L9Zqg" 
+  src="/pipg1.jpg" 
   alt="PUBG" 
   className="w-24 h-24 mx-auto"
 />,
 
     FreeFire: <img 
-  src="https://www.pngarts.com/files/12/Garena-Free-Fire-PNG-High-Quality-Image.png" 
+  src="/Free Fire.jpg" 
   alt="PUBG" 
   className="w-24 h-24 mx-auto"
 />,
     GooglePlay:<img 
-  src="https://www.pngall.com/wp-content/uploads/10/Google-Play-PNG-Picture.png" 
+  src="/google.jpg" 
   alt="PUBG" 
   className="w-24 h-24 mx-auto"
 />,
     iTunes: <img 
-  src="https://e7.pngegg.com/pngimages/481/908/png-clipart-itunes-store-internet-radio-apple-streaming-media-apple-text-logo.png" 
+  src="iTunes.jpg" 
   alt="PUBG" 
   className="w-24 h-24 mx-auto"
 />,
     Steam: <img 
-  src="https://w7.pngwing.com/pngs/407/234/png-transparent-steam-mervils-a-vr-adventure-computer-icons-personal-computer-valve-corporation-steam-engine-game-logo-windows.png" 
+  src="/steam.jpg" 
   alt="PUBG" 
   className="w-24 h-24 mx-auto"
 />,
@@ -68,22 +68,31 @@ const Home = () => {
   return (
     <div className="space-y-12">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg p-8 md:p-12">
-        <div className="text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            🎮 متجر الألعاب
-          </h1>
-          <p className="text-xl md:text-2xl mb-8">
-            أفضل موقع لشراء شدات الألعاب وبطاقات الهدايا الرقمية
-          </p>
-          <Link
-            to="/products"
-            className="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors"
-          >
-            تسوق الآن
-          </Link>
-        </div>
-      </section>
+  {/* Hero Section */}
+<section
+  className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg p-8 md:p-12"
+>
+  <div className="text-center">
+    {/* صورة شعار المتجر - مكبرة لأقصى حد */}
+    <img
+      src="/logo.png"
+      alt="GameYo"
+      className="mx-auto mb-6 w-full max-w-[500px] h-auto"
+    />
+
+    <p className="text-xl md:text-3xl mb-8">
+      أفضل موقع لشراء شدات الألعاب وبطاقات الهدايا الرقمية
+    </p>
+    <Link
+      to="/products"
+      className="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors"
+    >
+      تسوق الآن
+    </Link>
+  </div>
+</section>
+
+
 
       {/* Categories Section */}
       <section>
@@ -138,14 +147,20 @@ const Home = () => {
                   <p className="text-gray-600 text-sm mb-4">{product.description}</p>
                   <div className="flex justify-between items-center">
                     <span className="text-2xl font-bold text-blue-600">
-                      {product.price} ريال
+                      {product.price} $
                     </span>
+
+
+
                     <Link
                       to={`/products/${product.id}`}
                       className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors"
                     >
                       شراء
                     </Link>
+
+
+                    
                   </div>
                 </div>
               </div>

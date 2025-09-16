@@ -40,6 +40,33 @@ const Orders = () => {
     }
   };
 
+  // وظيفة حذف جميع الطلبات للمستخدم الحالي
+  const deleteAllOrders = async () => {
+    if (!window.confirm('هل أنت متأكد من حذف جميع طلباتك؟ هذا الإجراء لا يمكن التراجع عنه.')) {
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/orders/delete-all', {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('token')}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        setOrders([]);
+        alert('تم حذف جميع الطلبات بنجاح');
+      } else {
+        alert('حدث خطأ أثناء حذف الطلبات');
+      }
+    } catch (error) {
+      console.error('Error deleting all orders:', error);
+      alert('حدث خطأ أثناء حذف الطلبات');
+    }
+  };
+
   const getStatusColor = (status) => {
     const colors = {
       pending: 'bg-yellow-100 text-yellow-800',
@@ -62,14 +89,34 @@ const Orders = () => {
     return texts[status] || status;
   };
 
-  const categoryIcons = {
-    PUBG: '🎮',
-    FreeFire: '🔥',
-    GooglePlay: '📱',
-    iTunes: '🍎',
-    Steam: '💨'
-  };
+ const categoryIcons = {
+    PUBG:<img 
+  src="/pipg1.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
 
+    FreeFire: <img 
+  src="/Free Fire.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    GooglePlay:<img 
+  src="/google.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    iTunes: <img 
+  src="iTunes.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    Steam: <img 
+  src="/steam.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+  };
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -82,6 +129,17 @@ const Orders = () => {
             {isAdmin() ? 'إدارة جميع طلبات العملاء' : 'تتبع حالة طلباتك'}
           </p>
         </div>
+        
+        {/* زر حذف جميع الطلبات للمستخدمين العاديين فقط */}
+        {!isAdmin() && orders.length > 0 && (
+          <button
+            onClick={deleteAllOrders}
+            className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors flex items-center space-x-2 space-x-reverse"
+          >
+            <span>🗑️</span>
+            <span>حذف جميع الطلبات</span>
+          </button>
+        )}
       </div>
 
       {/* Filters */}
@@ -175,7 +233,7 @@ const Orders = () => {
                 {/* المبلغ */}
                 <div className="text-center lg:text-left">
                   <p className="text-2xl font-bold text-blue-600">
-                    {order.total_amount} ريال
+                    {order.total_amount} $
                   </p>
                   <p className="text-gray-500 text-sm">
                     {order.product?.price} × {order.quantity}

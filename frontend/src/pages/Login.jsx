@@ -46,6 +46,7 @@ const Login = () => {
   };
 
   return (
+      
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div>
@@ -114,14 +115,7 @@ const Login = () => {
             </button>
           </div>
 
-          {/* بيانات تجريبية للاختبار */}
-          <div className="mt-6 p-4 bg-gray-100 rounded-md">
-            <h3 className="text-sm font-medium text-gray-700 mb-2">بيانات تجريبية للاختبار:</h3>
-            <div className="text-xs text-gray-600 space-y-1">
-              <p><strong>مدير:</strong> admin@gamestore.com / password123</p>
-              <p><strong>عميل:</strong> customer@example.com / password123</p>
-            </div>
-          </div>
+      
         </form>
       </div>
     </div>

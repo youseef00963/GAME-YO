@@ -92,11 +92,32 @@ const ProductDetail = () => {
   };
 
   const categoryIcons = {
-    PUBG: '🎮',
-    FreeFire: '🔥',
-    GooglePlay: '📱',
-    iTunes: '🍎',
-    Steam: '💨'
+    PUBG:<img 
+  src="/pipg1.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+
+    FreeFire: <img 
+  src="/Free Fire.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    GooglePlay:<img 
+  src="/google.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    iTunes: <img 
+  src="iTunes.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    Steam: <img 
+  src="/steam.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
   };
   if (loading) {
     return (
@@ -158,7 +179,7 @@ const ProductDetail = () => {
             {/* السعر */}
             <div className="text-center">
               <span className="text-4xl font-bold text-blue-600">
-                {product.price} ريال
+                {product.price} $
               </span>
             </div>
 
@@ -228,7 +249,7 @@ const ProductDetail = () => {
                   value={orderData.player_id}
                   onChange={handleInputChange}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="أدخل معرف اللاعب أو البريد الإلكتروني"
+                  placeholder="أدخل معرف اللاعب "
                 />
               </div>
 
@@ -252,7 +273,7 @@ const ProductDetail = () => {
               <div className="bg-gray-50 p-4 rounded-md">
                 <div className="flex justify-between items-center text-lg font-semibold">
                   <span>المجموع:</span>
-                  <span className="text-blue-600">{totalPrice.toFixed(2)} ريال</span>
+                  <span className="text-blue-600">{totalPrice.toFixed(2)} $</span>
                 </div>
               </div>
 

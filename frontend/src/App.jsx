@@ -16,6 +16,13 @@ import OrderDetail from './pages/OrderDetail.jsx';
 import Payment from './pages/Payment.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 
+
+import AdminOrders from './pages/AdminOrders.jsx';
+import AdminUsers from './pages/AdminUsers.jsx';
+import Contact from './pages/Contact.jsx';
+import About from './pages/About.jsx';
+import AddProduct from './pages/AddProduct.jsx';
+
 function App() {
   return (
     <AuthProvider>
@@ -25,7 +32,7 @@ function App() {
             {/* المسارات العامة */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-
+          
             {/* المسارات المحمية والمشتركة ضمن Layout */}
             <Route path="/" element={<Layout />}>
               {/* الصفحة الرئيسية */}
@@ -35,12 +42,42 @@ function App() {
               <Route path="products" element={<Products />} />
               <Route path="products/:id" element={<ProductDetail />} />
 
+              {/* صفحات عامة */}
+              <Route path="about" element={<About />} />
+              <Route path="contact" element={<Contact />} />
+
               {/* المسارات المحمية للمستخدمين */}
               <Route path="profile" element={
                 <ProtectedRoute>
                   <Profile />
                 </ProtectedRoute>
               } />
+<Route
+  path="/admin/orders"
+  element={
+    <ProtectedRoute adminOnly={true}>
+      <AdminOrders />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/users"
+  element={
+    <ProtectedRoute adminOnly={true}>
+      <AdminUsers />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/admin/add-product"
+  element={
+    <ProtectedRoute adminOnly={true}>
+      <AddProduct />
+    </ProtectedRoute>
+  }
+/>
 
               <Route path="orders" element={
                 <ProtectedRoute>

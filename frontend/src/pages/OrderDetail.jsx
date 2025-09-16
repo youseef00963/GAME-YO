@@ -70,12 +70,33 @@ const OrderDetail = () => {
     return texts[status] || status;
   };
 
-  const categoryIcons = {
-    PUBG: '🎮',
-    FreeFire: '🔥',
-    GooglePlay: '📱',
-    iTunes: '🍎',
-    Steam: '💨'
+ const categoryIcons = {
+    PUBG:<img 
+  src="/pipg1.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+
+    FreeFire: <img 
+  src="/Free Fire.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    GooglePlay:<img 
+  src="/google.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    iTunes: <img 
+  src="iTunes.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    Steam: <img 
+  src="/steam.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
   };
 
   if (loading) {
@@ -149,7 +170,7 @@ const OrderDetail = () => {
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div>
                 <span className="text-gray-500">سعر الوحدة:</span>
-                <p className="font-semibold">{order.product?.price} ريال</p>
+                <p className="font-semibold">{order.product?.price} $</p>
               </div>
               <div>
                 <span className="text-gray-500">الكمية:</span>
@@ -161,7 +182,7 @@ const OrderDetail = () => {
               </div>
               <div>
                 <span className="text-gray-500">المجموع:</span>
-                <p className="font-semibold text-blue-600 text-lg">{order.total_amount} ريال</p>
+                <p className="font-semibold text-blue-600 text-lg">{order.total_amount} $</p>
               </div>
             </div>
 
@@ -210,7 +231,7 @@ const OrderDetail = () => {
             </div>
             <div>
               <span className="text-gray-500">المبلغ:</span>
-              <p className="font-semibold">{order.payment.amount} ريال</p>
+              <p className="font-semibold">{order.payment.amount} $</p>
             </div>
             <div>
               <span className="text-gray-500">حالة الدفع:</span>

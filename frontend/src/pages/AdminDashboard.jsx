@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { dashboardAPI, ordersAPI, productsAPI, usersAPI } from '../services/api';
+import { dashboardAPI } from '../services/api';
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState({
@@ -14,32 +14,38 @@ const AdminDashboard = () => {
   const [recentOrders, setRecentOrders] = useState([]);
   const [topProducts, setTopProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     fetchDashboardData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchDashboardData = async () => {
+    setLoading(true);
+    setError('');
     try {
-      // جلب الإحصائيات
-      const statsResponse = await dashboardAPI.getStats();
-      if (statsResponse.success) {
-        setStats(statsResponse.data);
+      if (!dashboardAPI) {
+        throw new Error('dashboardAPI غير متوفر. افحص ملف services/api');
       }
 
-      // جلب الطلبات الحديثة
-      const ordersResponse = await dashboardAPI.getRecentOrders(5);
-      if (ordersResponse.success) {
-        setRecentOrders(ordersResponse.data);
+      if (typeof dashboardAPI.getStats === 'function') {
+        const statsResponse = await dashboardAPI.getStats();
+        if (statsResponse?.success) setStats(statsResponse.data);
       }
 
-      // جلب أفضل المنتجات
-      const productsResponse = await dashboardAPI.getTopProducts(5);
-      if (productsResponse.success) {
-        setTopProducts(productsResponse.data);
+      if (typeof dashboardAPI.getRecentOrders === 'function') {
+        const ordersResponse = await dashboardAPI.getRecentOrders(5);
+        if (ordersResponse?.success) setRecentOrders(ordersResponse.data);
       }
-    } catch (error) {
-      console.error('Error fetching dashboard data:', error);
+
+      if (typeof dashboardAPI.getTopProducts === 'function') {
+        const productsResponse = await dashboardAPI.getTopProducts(5);
+        if (productsResponse?.success) setTopProducts(productsResponse.data);
+      }
+    } catch (err) {
+      console.error('Error fetching dashboard data:', err);
+      setError(err.message || 'فشل في تحميل بيانات لوحة التحكم');
     } finally {
       setLoading(false);
     }
@@ -67,12 +73,13 @@ const AdminDashboard = () => {
     return texts[status] || status;
   };
 
+  // تأكد أن أسماء الصور في public بلا مسافات - أو غيّرها حسب ملفاتك
   const categoryIcons = {
-    PUBG: '🎮',
-    FreeFire: '🔥',
-    GooglePlay: '📱',
-    iTunes: '🍎',
-    Steam: '💨'
+    PUBG: <img src="/pipg1.jpg" alt="PUBG" className="w-12 h-12" />,
+    FreeFire: <img src="/freefire.jpg" alt="FreeFire" className="w-12 h-12" />,
+    GooglePlay: <img src="/google.jpg" alt="GooglePlay" className="w-12 h-12" />,
+    iTunes: <img src="/itunes.jpg" alt="iTunes" className="w-12 h-12" />,
+    Steam: <img src="/steam.jpg" alt="Steam" className="w-12 h-12" />,
   };
 
   if (loading) {
@@ -91,6 +98,8 @@ const AdminDashboard = () => {
         <h1 className="text-3xl font-bold text-gray-900">لوحة التحكم الإدارية</h1>
         <p className="text-gray-600">نظرة عامة على أداء المتجر</p>
       </div>
+
+      {error && <div className="text-red-600">{error}</div>}
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -129,7 +138,7 @@ const AdminDashboard = () => {
             <div className="text-3xl mr-4">💰</div>
             <div>
               <p className="text-sm font-medium text-gray-600">إجمالي الإيرادات</p>
-              <p className="text-2xl font-bold text-green-600">{stats.total_revenue} ريال</p>
+              <p className="text-2xl font-bold text-green-600">{stats.total_revenue} $</p>
             </div>
           </div>
         </div>
@@ -159,22 +168,24 @@ const AdminDashboard = () => {
           <h3 className="text-lg font-semibold mb-4">روابط سريعة</h3>
           <div className="space-y-2">
             <Link
-              to="/admin/products"
-              className="block w-full text-left px-4 py-2 text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
-            >
-              إدارة المنتجات
-            </Link>
-            <Link
               to="/admin/orders"
               className="block w-full text-left px-4 py-2 text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
             >
               إدارة الطلبات
             </Link>
+
             <Link
               to="/admin/users"
               className="block w-full text-left px-4 py-2 text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
             >
               إدارة المستخدمين
+            </Link>
+
+            <Link
+              to="/admin/add-product"
+              className="block w-full text-left px-4 py-2 text-green-600 hover:bg-green-50 rounded-md transition-colors"
+            >
+              إضافة منتج جديد
             </Link>
           </div>
         </div>
@@ -183,9 +194,9 @@ const AdminDashboard = () => {
       {/* Recent Orders */}
       <div className="bg-white rounded-lg shadow-md p-6">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold">الطلبات الحديثة</h3>
+          <h3 className="text-lg font-semibold">المبيعات الحديثة (الطلبات المكتملة)</h3>
           <Link
-            to="/orders"
+            to="/admin/orders"
             className="text-blue-600 hover:text-blue-800 text-sm font-medium"
           >
             عرض الكل
@@ -247,7 +258,7 @@ const AdminDashboard = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                      {order.total_amount} ريال
+                      {order.total_amount} $
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(order.status)}`}>
@@ -278,7 +289,7 @@ const AdminDashboard = () => {
           <p className="text-gray-500 text-center py-4">لا توجد بيانات مبيعات</p>
         ) : (
           <div className="space-y-4">
-            {topProducts.map((product, index) => (
+            {topProducts.map((product) => (
               <div key={product.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                 <div className="flex items-center space-x-4 space-x-reverse">
                   <div className="text-2xl">
@@ -303,4 +314,3 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
-

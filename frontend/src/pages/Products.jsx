@@ -74,12 +74,33 @@ const Products = () => {
     setSearchParams({});
   };
 
-  const categoryIcons = {
-    PUBG: '🎮',
-    FreeFire: '🔥',
-    GooglePlay: '📱',
-    iTunes: '🍎',
-    Steam: '💨'
+ const categoryIcons = {
+    PUBG:<img 
+  src="/pipg1.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+
+    FreeFire: <img 
+  src="/Free Fire.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    GooglePlay:<img 
+  src="/google.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    iTunes: <img 
+  src="iTunes.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
+    Steam: <img 
+  src="/steam.jpg" 
+  alt="PUBG" 
+  className="w-24 h-24 mx-auto"
+/>,
   };
 
   return (

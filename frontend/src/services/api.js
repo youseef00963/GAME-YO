@@ -21,19 +21,14 @@ api.interceptors.request.use(
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 // إضافة interceptor للـ responses للتعامل مع الأخطاء
 api.interceptors.response.use(
-  (response) => {
-    return response;
-  },
+  (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // إزالة token وإعادة توجيه للدخول
       localStorage.removeItem('auth_token');
       localStorage.removeItem('user_data');
       window.location.href = '/login';
@@ -44,213 +39,60 @@ api.interceptors.response.use(
 
 // خدمات المصادقة
 export const authAPI = {
-  // تسجيل الدخول
-  login: async (credentials) => {
-    const response = await api.post('/auth/login', credentials);
-    return response.data;
-  },
-
-  // تسجيل مستخدم جديد
-  register: async (userData) => {
-    const response = await api.post('/auth/register', userData);
-    return response.data;
-  },
-
-  // تسجيل الخروج
-  logout: async () => {
-    const response = await api.post('/auth/logout');
-    return response.data;
-  },
-
-  // الحصول على بيانات المستخدم
-  getUser: async () => {
-    const response = await api.get('/auth/user');
-    return response.data;
-  },
-
-  // تحديث الملف الشخصي
-  updateProfile: async (userData) => {
-    const response = await api.put('/auth/profile', userData);
-    return response.data;
-  },
+  login: async (credentials) => (await api.post('/auth/login', credentials)).data,
+  register: async (userData) => (await api.post('/auth/register', userData)).data,
+  logout: async () => (await api.post('/auth/logout')).data,
+  getUser: async () => (await api.get('/auth/user')).data,
+  updateProfile: async (userData) => (await api.put('/auth/profile', userData)).data,
 };
 
 // خدمات المنتجات
 export const productsAPI = {
-  // الحصول على جميع المنتجات
-  getAll: async (params = {}) => {
-    const response = await api.get('/products', { params });
-    return response.data;
-  },
-
-  // الحصول على منتج محدد
-  getById: async (id) => {
-    const response = await api.get(`/products/${id}`);
-    return response.data;
-  },
-
-  // الحصول على الفئات
-  getCategories: async () => {
-    const response = await api.get('/products/categories');
-    return response.data;
-  },
-
-  // إضافة منتج جديد (للإدارة)
-  create: async (productData) => {
-    const response = await api.post('/products', productData);
-    return response.data;
-  },
-
-  // تحديث منتج (للإدارة)
-  update: async (id, productData) => {
-    const response = await api.put(`/products/${id}`, productData);
-    return response.data;
-  },
-
-  // حذف منتج (للإدارة)
-  delete: async (id) => {
-    const response = await api.delete(`/products/${id}`);
-    return response.data;
-  },
+  getAll: async (params = {}) => (await api.get('/products', { params })).data,
+  getById: async (id) => (await api.get(`/products/${id}`)).data,
+  getCategories: async () => (await api.get('/products/categories')).data,
+  create: async (productData) => (await api.post('/products', productData)).data,
+  update: async (id, productData) => (await api.put(`/products/${id}`, productData)).data,
+  delete: async (id) => (await api.delete(`/products/${id}`)).data,
 };
 
 // خدمات الطلبات
 export const ordersAPI = {
-  // الحصول على جميع الطلبات
-  getAll: async (params = {}) => {
-    const response = await api.get('/orders', { params });
-    return response.data;
-  },
-
-  // الحصول على طلب محدد
-  getById: async (id) => {
-    const response = await api.get(`/orders/${id}`);
-    return response.data;
-  },
-
-  // إنشاء طلب جديد
-  create: async (orderData) => {
-    const response = await api.post('/orders', orderData);
-    return response.data;
-  },
-
-  // تحديث طلب
-  update: async (id, orderData) => {
-    const response = await api.put(`/orders/${id}`, orderData);
-    return response.data;
-  },
-
-  // حذف طلب
-  delete: async (id) => {
-    const response = await api.delete(`/orders/${id}`);
-    return response.data;
-  },
-
-  // إحصائيات الطلبات (للإدارة)
-  getStatistics: async () => {
-    const response = await api.get('/orders/statistics');
-    return response.data;
-  },
+  getAll: async (params = {}) => (await api.get('/orders', { params })).data,
+  getById: async (id) => (await api.get(`/orders/${id}`)).data,
+  create: async (orderData) => (await api.post('/orders', orderData)).data,
+  update: async (id, orderData) => (await api.put(`/orders/${id}`, orderData)).data,
+  delete: async (id) => (await api.delete(`/orders/${id}`)).data,
+  getStatistics: async () => (await api.get('/orders/statistics')).data,
+  updateStatus: async (orderId, payload) => (await api.put(`/orders/${orderId}`, payload)).data,
 };
 
 // خدمات المدفوعات
 export const paymentsAPI = {
-  // الحصول على جميع المدفوعات
-  getAll: async (params = {}) => {
-    const response = await api.get('/payments', { params });
-    return response.data;
-  },
-
-  // الحصول على دفعة محددة
-  getById: async (id) => {
-    const response = await api.get(`/payments/${id}`);
-    return response.data;
-  },
-
-  // إنشاء دفعة جديدة
-  create: async (paymentData) => {
-    const response = await api.post('/payments', paymentData);
-    return response.data;
-  },
-
-  // تحديث دفعة
-  update: async (id, paymentData) => {
-    const response = await api.put(`/payments/${id}`, paymentData);
-    return response.data;
-  },
-
-  // حذف دفعة
-  delete: async (id) => {
-    const response = await api.delete(`/payments/${id}`);
-    return response.data;
-  },
-
-  // إحصائيات المدفوعات (للإدارة)
-  getStatistics: async () => {
-    const response = await api.get('/payments/statistics');
-    return response.data;
-  },
+  getAll: async (params = {}) => (await api.get('/payments', { params })).data,
+  getById: async (id) => (await api.get(`/payments/${id}`)).data,
+  create: async (paymentData) => (await api.post('/payments', paymentData)).data,
+  update: async (id, paymentData) => (await api.put(`/payments/${id}`, paymentData)).data,
+  delete: async (id) => (await api.delete(`/payments/${id}`)).data,
+  getStatistics: async () => (await api.get('/payments/statistics')).data,
 };
 
-// خدمات لوحة التحكم (للإدارة)
+// خدمات لوحة التحكم
 export const dashboardAPI = {
-  // الإحصائيات العامة
-  getStats: async () => {
-    const response = await api.get('/dashboard/stats');
-    return response.data;
-  },
-
-  // الطلبات الحديثة
-  getRecentOrders: async (limit = 10) => {
-    const response = await api.get('/dashboard/recent-orders', { params: { limit } });
-    return response.data;
-  },
-
-  // أفضل المنتجات
-  getTopProducts: async (limit = 10) => {
-    const response = await api.get('/dashboard/top-products', { params: { limit } });
-    return response.data;
-  },
-
-  // مخطط الإيرادات
-  getRevenueChart: async (period = 'week') => {
-    const response = await api.get('/dashboard/revenue-chart', { params: { period } });
-    return response.data;
-  },
+  getStats: async () => (await api.get('/dashboard/stats')).data,
+  getRecentOrders: async (limit = 10) => (await api.get('/dashboard/recent-orders', { params: { limit } })).data,
+  getTopProducts: async (limit = 10) => (await api.get('/dashboard/top-products', { params: { limit } })).data,
+  getRevenueChart: async (period = 'week') => (await api.get('/dashboard/revenue-chart', { params: { period } })).data,
 };
 
-// خدمات المستخدمين (للإدارة)
+// خدمات المستخدمين
 export const usersAPI = {
-  // الحصول على جميع المستخدمين
-  getAll: async (params = {}) => {
-    const response = await api.get('/users', { params });
-    return response.data;
-  },
-
-  // الحصول على مستخدم محدد
-  getById: async (id) => {
-    const response = await api.get(`/users/${id}`);
-    return response.data;
-  },
-
-  // إنشاء مستخدم جديد
-  create: async (userData) => {
-    const response = await api.post('/users', userData);
-    return response.data;
-  },
-
-  // تحديث مستخدم
-  update: async (id, userData) => {
-    const response = await api.put(`/users/${id}`, userData);
-    return response.data;
-  },
-
-  // حذف مستخدم
-  delete: async (id) => {
-    const response = await api.delete(`/users/${id}`);
-    return response.data;
-  },
+  getAll: async (params = {}) => (await api.get('/users', { params })).data,
+  getById: async (id) => (await api.get(`/users/${id}`)).data,
+  create: async (userData) => (await api.post('/users', userData)).data,
+  update: async (id, userData) => (await api.put(`/users/${id}`, userData)).data,
+  delete: async (id) => (await api.delete(`/users/${id}`)).data,
+  sendNotification: async (userId, message) => (await api.post(`/users/${userId}/notify`, { message })).data,
 };
 
 export default api;
-

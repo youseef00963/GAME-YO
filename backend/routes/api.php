@@ -39,6 +39,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // مسارات المستخدمين (للإدارة فقط)
     Route::middleware('admin')->group(function () {
         Route::apiResource('users', UserController::class);
+        Route::post('users/{userId}/notify', [UserController::class, 'sendNotification']);
         Route::apiResource('products', ProductController::class)->except(['index', 'show']);
     });
 
